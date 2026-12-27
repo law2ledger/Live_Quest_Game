@@ -1,1 +1,14 @@
-# Live_Quest_Game
+# Live Quest Game
+
+Ek offline single-file HTML game — 2 se 4 players ke beech tap contest.
+
+## Kaise chalao
+`Live_Quest_Game.html` ko download karke Chrome ya Edge me double-click se kholo. Internet ki zaroorat nahi.
+
+## Features
+- 1 se 4 players: har player ka naam, picture (upload) aur colour — sab yaad rehta hai.
+- **Target Mode** — fixed target (jaise 30) ya total ka 1/3 (total 90 → target 30); time unlimited, jo pehle target tak pahunche wahi winner.
+- **Time Mode** — minutes + seconds ka countdown; time khatam hone par jyada points wala winner (barabar = tie).
+- Panel par click/touch = +1 point; keyboard 1-4 se bhi tap; galti ke liye "−" button.
+- Pause / Resume (Space), Exit.
+- Winner ka grand announcement: confetti, winner ki picture, naam aur points.
