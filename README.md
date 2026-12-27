@@ -19,3 +19,13 @@ Ek offline single-file HTML game — 2 se 4 players ke beech tap contest.
 Phone me install karna: file download karo → "Install unknown apps" allow karo → Install.
 APK ka source: `android/` folder (AndroidManifest.xml + MainActivity.java).
 APK ki signing key: `android/signing/livequest-signing.pem` (aage ke APK update isi key se sign honge, to app uninstall kiye bina update ho jayega).
+
+## Desktop par install (Chrome / Edge)
+GitHub Pages par ye ek web app (PWA) ki tarah chalta hai: https://law2ledger.github.io/Live_Quest_Game/
+
+- Chrome me link kholo, address bar ke install icon par click karo (ya menu → "Install Live Quest Game…").
+- App apni alag window me khulti hai, taskbar/Start menu me baaki apps ke saath aati hai.
+- Pehli baar khulne ke baad offline bhi chalti hai (service worker cache).
+- Setup screen par "Install app" button bhi aata hai jab browser install offer karta hai.
+
+PWA files: `manifest.webmanifest`, `sw.js`, `icons/`.

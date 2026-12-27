@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
 <title>Live Quest Game</title>
+<meta name="theme-color" content="#070c1a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
   *{box-sizing:border-box}
   html,body{height:100%}
@@ -393,9 +397,10 @@
   <div class="startRow">
     <button id="startBtn" class="startBtn" type="button"><svg class="ic solid" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg> Start Game</button>
     <label class="soundToggle"><input type="checkbox" id="soundChk" checked> Sound</label>
+    <button id="installBtn" class="ghostBtn hidden" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7.5 11.5L12 16l4.5-4.5"/><path d="M5 20h14"/></svg> Install app</button>
   </div>
 
-  <footer class="stamp">Live Quest Game · v1.1 · 27-12-2026</footer>
+  <footer class="stamp">Live Quest Game · v1.2 · 27-12-2026</footer>
 </div>
 
 <!-- ================= GAME ================= -->
@@ -709,12 +714,26 @@ function buildPanels(){
       '<div class="ptarget">' + (rt.mode === 'target' ? 'Target: ' + rt.target : 'Points') + '</div>' +
       '<div class="plusHint">Tap karo · +1</div>';
 
-    el.addEventListener('pointerdown', function(ev){
+    var lastDownAt = 0, downWorks = false;
+    function downTap(ev){
+      if(ev.target && ev.target.closest && ev.target.closest('.minusBtn')) return;
+      var now = Date.now();
+      if(now - lastDownAt < 60) return;   // pointerdown + touchstart = ek hi tap
+      lastDownAt = now;
+      downWorks = true;
+      addPoint(i, 1);
+    }
+    function clickTap(ev){
+      if(downWorks) return;               // down events chal rahe hain, unhi ne point gina hai
       if(ev.target && ev.target.closest && ev.target.closest('.minusBtn')) return;
       addPoint(i, 1);
-    });
+    }
+    el.addEventListener('pointerdown', downTap);
+    el.addEventListener('touchstart', downTap, {passive:true});
+    el.addEventListener('click', clickTap);
     var mb = el.querySelector('.minusBtn');
     mb.addEventListener('pointerdown', function(ev){ ev.stopPropagation(); });
+    mb.addEventListener('touchstart', function(ev){ ev.stopPropagation(); }, {passive:true});
     mb.addEventListener('click', function(ev){ ev.stopPropagation(); addPoint(i, -1); });
 
     box.appendChild(el);
@@ -1040,6 +1059,35 @@ document.addEventListener('keydown', function(ev){
   var n = parseInt(ev.key, 10);
   if(n >= 1 && n <= players.length) addPoint(n - 1, 1);
 });
+
+/* ---------------- install (PWA) ---------------- */
+var deferredPrompt = null;
+var installBtn = $('#installBtn');
+if(installBtn){
+  window.addEventListener('beforeinstallprompt', function(ev){
+    ev.preventDefault();
+    deferredPrompt = ev;
+    installBtn.classList.remove('hidden');
+  });
+  installBtn.addEventListener('click', function(){
+    if(!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(){
+      deferredPrompt = null;
+      installBtn.classList.add('hidden');
+    });
+  });
+  window.addEventListener('appinstalled', function(){
+    installBtn.classList.add('hidden');
+  });
+}
+if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(err){
+      console.warn('Service worker register nahi hua:', err);
+    });
+  });
+}
 
 /* ---------------- init ---------------- */
 renderPlayers();
