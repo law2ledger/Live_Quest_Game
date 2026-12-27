@@ -12,11 +12,11 @@
     margin:0;
     font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
     color:#eef2ff;
-    background:#0a0f1e;
+    background:#070c1a;
     background-image:
-      radial-gradient(1100px 600px at 12% -10%, rgba(34,211,238,.16), transparent 60%),
-      radial-gradient(900px 500px at 92% 0%, rgba(168,85,247,.18), transparent 55%),
-      radial-gradient(900px 700px at 50% 120%, rgba(34,197,94,.12), transparent 60%);
+      radial-gradient(1100px 600px at 12% -10%, rgba(34,211,238,.30), transparent 60%),
+      radial-gradient(900px 500px at 92% 0%, rgba(168,85,247,.32), transparent 55%),
+      radial-gradient(900px 700px at 50% 120%, rgba(34,197,94,.24), transparent 60%);
     background-attachment:fixed;
     min-height:100vh;
     -webkit-tap-highlight-color:transparent;
@@ -54,9 +54,11 @@
   .pcard{
     position:relative;display:flex;align-items:center;gap:12px;
     padding:12px;border-radius:18px;
-    background:linear-gradient(180deg,var(--c25),rgba(13,20,38,.9));
+    background:
+      radial-gradient(120% 150% at 0% 0%, var(--c25), transparent 62%),
+      linear-gradient(180deg,var(--c25),rgba(13,20,38,.9));
     border:2px solid var(--c70);
-    box-shadow:0 10px 34px -18px var(--c);
+    box-shadow:0 12px 40px -14px var(--c), inset 0 0 30px -12px var(--c);
   }
   .avatarBtn{
     width:62px;height:62px;flex:0 0 62px;border-radius:50%;
@@ -102,8 +104,8 @@
   }
   .modeCard:hover{background:rgba(255,255,255,.06)}
   .modeCard.active{
-    border-color:#22d3ee;background:linear-gradient(180deg,rgba(34,211,238,.18),rgba(13,20,38,.6));
-    box-shadow:0 0 40px -14px rgba(34,211,238,.8);
+    border-color:#22d3ee;background:linear-gradient(180deg,rgba(34,211,238,.30),rgba(13,20,38,.6));
+    box-shadow:0 0 46px -10px rgba(34,211,238,.9), inset 0 0 30px -12px rgba(34,211,238,.9);
   }
   .modeIcon{font-size:26px;line-height:1}
   .modeName{font-size:17px;font-weight:800;margin-top:6px}
@@ -148,7 +150,7 @@
   .timer{
     font-size:clamp(40px,7vw,74px);font-weight:900;letter-spacing:2px;line-height:1;
     font-variant-numeric:tabular-nums;
-    text-shadow:0 0 34px rgba(34,211,238,.55);
+    text-shadow:0 0 36px rgba(34,211,238,.8);
   }
   .timer.danger{color:#fb7185;text-shadow:0 0 34px rgba(251,113,133,.75);animation:blink .9s infinite}
   @keyframes blink{50%{opacity:.55}}
@@ -163,28 +165,30 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
     min-height:300px;overflow:hidden;text-align:center;
     user-select:none;-webkit-user-select:none;touch-action:manipulation;
-    background:linear-gradient(180deg,var(--c25),rgba(13,20,38,.96) 68%);
+    background:
+      radial-gradient(120% 80% at 50% 0%, var(--c25), transparent 64%),
+      linear-gradient(180deg,var(--c25),rgba(11,17,34,.92) 72%);
     border:2px solid var(--c70);
-    box-shadow:0 18px 60px -22px var(--c), inset 0 0 0 1px rgba(255,255,255,.05);
+    box-shadow:0 22px 70px -18px var(--c), inset 0 0 60px -18px var(--c);
     transition:transform .07s ease;
   }
   .panel:active{transform:scale(.985)}
   .avatarBig{
     width:96px;height:96px;border-radius:50%;overflow:hidden;
-    border:4px solid var(--c);box-shadow:0 0 30px -4px var(--c);
+    border:4px solid var(--c);box-shadow:0 0 38px -2px var(--c), inset 0 0 22px -6px var(--c);
     display:flex;align-items:center;justify-content:center;
-    font-size:38px;font-weight:900;background:rgba(255,255,255,.08);
+    font-size:38px;font-weight:900;background:rgba(255,255,255,.14);
   }
   .avatarBig img{width:100%;height:100%;object-fit:cover;display:block}
   .pname{font-size:17px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .score{
     font-size:clamp(56px,8vw,92px);font-weight:900;line-height:1;
-    font-variant-numeric:tabular-nums;text-shadow:0 0 30px var(--c);
+    font-variant-numeric:tabular-nums;text-shadow:0 0 22px var(--c), 0 0 54px var(--c);
   }
   .score.pop{animation:pop .16s ease}
   @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.16)}100%{transform:scale(1)}}
-  .bar{width:100%;height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
-  .bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--c);transition:width .15s ease}
+  .bar{width:100%;height:10px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--c);box-shadow:0 0 16px var(--c);transition:width .15s ease}
   .ptarget{font-size:12px;color:#a9b8d8;letter-spacing:.5px}
   .plusHint{font-size:12px;color:#7f90b3}
   .minusBtn{
@@ -214,17 +218,19 @@
 
   /* ---------- winner overlay ---------- */
   #overlay{
-    position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
-    padding:20px;overflow:auto;
+    position:fixed;inset:0;z-index:50;display:flex;align-items:flex-start;justify-content:center;
+    padding:20px;overflow:auto;-webkit-overflow-scrolling:touch;
     background:radial-gradient(circle at 50% 38%, rgba(6,10,22,.55), rgba(2,4,10,.96));
     backdrop-filter:blur(5px);
   }
   .winCard{
-    position:relative;width:100%;max-width:640px;text-align:center;
+    position:relative;width:100%;max-width:640px;text-align:center;margin:auto;
     padding:26px 22px 24px;border-radius:30px;
     border:2px solid var(--c70);
-    background:linear-gradient(180deg,var(--c25),rgba(9,15,30,.97) 72%);
-    box-shadow:0 0 100px -12px var(--c);
+    background:
+      radial-gradient(120% 70% at 50% 0%, var(--c25), transparent 66%),
+      linear-gradient(180deg,var(--c25),rgba(9,15,30,.96) 72%);
+    box-shadow:0 0 110px -8px var(--c), inset 0 0 60px -22px var(--c);
     animation:winPop .55s cubic-bezier(.2,1.35,.4,1);
   }
   @keyframes winPop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
@@ -233,7 +239,7 @@
     font-size:clamp(38px,8vw,72px);font-weight:900;letter-spacing:3px;line-height:1.05;margin:4px 0 14px;
     background:linear-gradient(90deg,#fde047,#fb923c,#f472b6);
     -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 4px 24px rgba(253,224,71,.4));
+    filter:drop-shadow(0 2px 6px rgba(0,0,0,.55)) drop-shadow(0 4px 24px rgba(253,224,71,.45));
     animation:titlePulse 1.6s ease-in-out infinite;
   }
   @keyframes titlePulse{50%{transform:scale(1.045)}}
@@ -241,8 +247,8 @@
   .winAvatar{
     width:140px;height:140px;border-radius:50%;overflow:hidden;
     border:5px solid var(--c);display:flex;align-items:center;justify-content:center;
-    font-size:52px;font-weight:900;background:rgba(255,255,255,.1);
-    box-shadow:0 0 60px -6px var(--c);
+    font-size:52px;font-weight:900;background:rgba(255,255,255,.14);
+    box-shadow:0 0 70px -2px var(--c), inset 0 0 26px -6px var(--c);
     animation:ringPulse 1.8s ease-in-out infinite;
   }
   .winAvatar img{width:100%;height:100%;object-fit:cover;display:block}
@@ -253,8 +259,8 @@
   .board{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 6px}
   .chip{
     display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:99px;
-    font-size:14px;color:#c8d4ec;background:rgba(255,255,255,.06);
-    border:1px solid rgba(255,255,255,.12);
+    font-size:14px;color:#d6e0f5;background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.16);
   }
   .chip.win{color:#fff;font-weight:800}
   .chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:0 0 9px}
@@ -274,6 +280,55 @@
   #confetti{position:fixed;inset:0;z-index:60;pointer-events:none}
   .ic{width:1em;height:1em;display:inline-block;vertical-align:-0.13em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .ic.solid{fill:currentColor;stroke:none}
+
+  /* ---------- landscape phone: fit everything, nothing cut ---------- */
+  @media (orientation: landscape) and (max-height: 620px){
+    .screen{padding:8px 14px 10px}
+    .hero{padding:4px 0 10px}
+    .hero .logo{width:44px;height:44px;font-size:22px;border-radius:14px;margin-bottom:6px}
+    .hero h1{font-size:clamp(24px,6vh,34px)}
+    .hero .sub{font-size:13px;margin-top:4px}
+
+    #game{
+      display:flex;flex-direction:column;
+      height:100vh;height:100dvh;padding:6px 12px 8px;overflow:hidden;
+      padding-left:calc(12px + env(safe-area-inset-left));
+      padding-right:calc(12px + env(safe-area-inset-right));
+    }
+    .gameTop{gap:8px}
+    .ghostBtn{padding:6px 12px;font-size:12px;border-radius:10px}
+    .timer{font-size:clamp(22px,7.5vh,44px);letter-spacing:1px;text-shadow:0 0 24px rgba(34,211,238,.8)}
+    .timerSub{font-size:10px;margin-top:1px;letter-spacing:.5px}
+    .timeBar{height:5px;margin:5px 0 3px}
+    .modeLabel{font-size:11px;margin-top:1px}
+
+    .panels{flex:1;min-height:0;margin-top:6px;gap:8px;
+      grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+      grid-auto-rows:1fr}
+    .panel{min-height:0;height:100%;padding:8px 8px 6px;gap:3px;border-radius:16px}
+    .avatarBig{width:44px;height:44px;border-width:3px;font-size:18px}
+    .pname{font-size:13px}
+    .score{font-size:clamp(26px,10vh,52px)}
+    .bar{height:6px}
+    .ptarget{font-size:10px}
+    .plusHint{display:none}
+    .minusBtn{width:24px;height:24px;font-size:14px;top:5px;right:5px}
+    .floatPlus{font-size:22px;top:30%}
+
+    #overlay{padding:6px 12px}
+    .winCard{margin:auto;max-width:720px;padding:10px 16px;border-radius:20px}
+    .winKicker{font-size:10px;letter-spacing:3px}
+    .winTitle{font-size:clamp(24px,8vh,44px);margin:0 0 4px;letter-spacing:2px}
+    .winAvatar{width:72px;height:72px;border-width:3px;font-size:28px}
+    .winName{font-size:clamp(18px,5vh,28px);margin-top:6px}
+    .winScore{font-size:15px}
+    .winMeta{font-size:11px;margin-top:2px}
+    .board{margin:8px 0 4px;gap:6px}
+    .chip{padding:4px 10px;font-size:12px}
+    .chip b{font-size:13px}
+    .winBtns{margin-top:8px;gap:8px}
+    .btnPrimary,.btnGhost{padding:9px 18px;font-size:14px;border-radius:12px}
+  }
 </style>
 </head>
 <body>
@@ -340,7 +395,7 @@
     <label class="soundToggle"><input type="checkbox" id="soundChk" checked> Sound</label>
   </div>
 
-  <footer class="stamp">Live Quest Game · v1.0 · 27-12-2026</footer>
+  <footer class="stamp">Live Quest Game · v1.1 · 27-12-2026</footer>
 </div>
 
 <!-- ================= GAME ================= -->
@@ -495,8 +550,8 @@ function renderPlayers(){
     var card = document.createElement('div');
     card.className = 'pcard';
     card.style.setProperty('--c', p.color);
-    card.style.setProperty('--c25', hexA(p.color, .22));
-    card.style.setProperty('--c70', hexA(p.color, .8));
+    card.style.setProperty('--c25', hexA(p.color, .42));
+    card.style.setProperty('--c70', hexA(p.color, .95));
     card.innerHTML =
       '<button class="avatarBtn" type="button" title="Picture chuno">' +
         (p.img ? '<img src="' + p.img + '" alt="">' : '<span>' + esc(initialOf(p.name)) + '</span>') +
@@ -529,8 +584,8 @@ function renderPlayers(){
     card.querySelector('.colourInput').addEventListener('input', function(ev){
       p.color = ev.target.value;
       card.style.setProperty('--c', p.color);
-      card.style.setProperty('--c25', hexA(p.color, .22));
-      card.style.setProperty('--c70', hexA(p.color, .8));
+      card.style.setProperty('--c25', hexA(p.color, .42));
+      card.style.setProperty('--c70', hexA(p.color, .95));
       savePlayers();
     });
     var rm = card.querySelector('.removeBtn');
@@ -643,8 +698,8 @@ function buildPanels(){
     var el = document.createElement('div');
     el.className = 'panel';
     el.style.setProperty('--c', p.color);
-    el.style.setProperty('--c25', hexA(p.color, .25));
-    el.style.setProperty('--c70', hexA(p.color, .72));
+    el.style.setProperty('--c25', hexA(p.color, .42));
+    el.style.setProperty('--c70', hexA(p.color, .95));
     el.innerHTML =
       '<button class="minusBtn" type="button" title="Ek point kam">−</button>' +
       '<div class="avatarBig">' + (p.img ? '<img src="' + p.img + '" alt="">' : '<span>' + esc(initialOf(p.name)) + '</span>') + '</div>' +
@@ -737,8 +792,8 @@ function showWinner(winners){
   var ov = $('#overlay');
   var w = players[winners[0]];
   ov.style.setProperty('--c', w.color);
-  ov.style.setProperty('--c25', hexA(w.color, .26));
-  ov.style.setProperty('--c70', hexA(w.color, .75));
+  ov.style.setProperty('--c25', hexA(w.color, .45));
+  ov.style.setProperty('--c70', hexA(w.color, .95));
 
   var isTie = winners.length > 1;
   var best = rt.scores[winners[0]];
@@ -749,7 +804,7 @@ function showWinner(winners){
 
   var board = players.map(function(p, i){
     var win = winners.indexOf(i) !== -1;
-    var st = '--c:' + p.color + ';--c25:' + hexA(p.color, .3) + ';--c70:' + hexA(p.color, .8);
+    var st = '--c:' + p.color + ';--c25:' + hexA(p.color, .45) + ';--c70:' + hexA(p.color, .95);
     return '<div class="chip' + (win ? ' win' : '') + '" style="' + st + ';' +
       (win ? 'background:var(--c25);border-color:var(--c70)' : '') + '">' +
       '<span class="dot"></span>' + esc(p.name) + ' <b>' + rt.scores[i] + '</b></div>';
