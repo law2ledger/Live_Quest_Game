@@ -12,3 +12,8 @@ Ek offline single-file HTML game — 2 se 4 players ke beech tap contest.
 - Panel par click/touch = +1 point; keyboard 1-4 se bhi tap; galti ke liye "−" button.
 - Pause / Resume (Space), Exit.
 - Winner ka grand announcement: confetti, winner ki picture, naam aur points.
+
+## Android app (APK)
+`Live_Quest_Game.apk` — mobile me install hone wala app (WebView wrapper, offline chalta hai, min Android 7 / API 24).
+Phone me install karna: file download karo → "Install unknown apps" allow karo → Install.
+APK ka source: `android/` folder (AndroidManifest.xml + MainActivity.java).
